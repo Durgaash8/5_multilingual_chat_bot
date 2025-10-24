@@ -5,10 +5,16 @@ import os
 # Add project root to sys.path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.chatbot import MultilingualChatbot
+
 
 # Initialize chatbot
-chatbot = MultilingualChatbot()
+
+from src.chatbot import MultilingualChatbot
+
+# get absolute path to intents.json (adjust path if needed)
+intents_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "intents.json"))
+
+chatbot = MultilingualChatbot(intents_path)
 
 # Streamlit UI
 st.set_page_config(page_title="Multilingual Chatbot", page_icon="('.')", layout="centered")

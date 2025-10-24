@@ -1,17 +1,12 @@
-from langdetect import detect, DetectorFactory
-
-# Make results consistent
-DetectorFactory.seed = 0  
+from langdetect import detect
 
 class LanguageDetector:
-    def __init__(self):
-        pass
-
-    def detect(self, text: str) -> str:
+    def detect_language(self, text: str) -> str:   # <-- self yahan hona chahiye
         """
-        Detect language of input text and return language code (e.g. 'en', 'hi', 'es')
+        Detect the language code of the given text.
+        Returns ISO code like 'en', 'hi', 'es', 'fr'.
         """
         try:
             return detect(text)
-        except Exception:
-            return "en"  # default to English if detection fails
+        except:
+            return "en"  # fallback
